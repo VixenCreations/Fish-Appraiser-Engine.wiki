@@ -15,7 +15,7 @@ to the following:
 
   * PORT=8080
   * HOST=localhost
-USE\_SSL=false
+  * USE\_SSL=false
 
 Access the engine locally at: http://localhost:8080
 
