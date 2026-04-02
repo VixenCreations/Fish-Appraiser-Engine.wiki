@@ -15,4 +15,5 @@ I was bored and wanted something to do during my downtime at work, so I went a l
 * [Engine Previews](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Engine%E2%80%90Previews)
 * [Core Features](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Core%E2%80%90Features)
 * [Architecture & Topology](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Architecture%E2%80%90and%E2%80%90Topology)
+* [Data Maintenance & Contribution Guide](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Data-Maintenance-&-Contribution-Guide)
 * [Reverse-Engineered Mechanics](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Reverse%E2%80%90Engineered%E2%80%90Mechanics)
