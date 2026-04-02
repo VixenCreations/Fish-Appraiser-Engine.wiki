@@ -1,7 +1,3 @@
-My apologies—the manual line breaks I was adding to make it fit the screen are probably creating hard returns when you paste it into GitHub's Markdown editor. 
-
-Here is the Architecture & Topology page completely clean. I have removed all hard line breaks in the paragraphs so it will flow perfectly into your Markdown file.
-
 ---
 
 # 📂 Architecture & Topology
