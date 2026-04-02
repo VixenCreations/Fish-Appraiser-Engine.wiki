@@ -61,12 +61,11 @@ Predictive analytics for long-term farm efficiency.
 A high-performance sortable table containing every fish entity
 extracted from the source code.
 
-Live Search: Filter the entire database by name or rarity tier
-in real-time.
-
-Matrix Previews: Apply global mutation or size multipliers
-to the entire table to see potential "Huge" or "Gilded" value
-brackets instantly.
+  * **Live Search**: Filter the entire database by name or rarity tier
+    in real-time.
+  * **Matrix Previews**: Apply global mutation or size multipliers
+    to the entire table to see potential "Huge" or "Gilded" value
+    brackets instantly.
 
 <details>
 <summary><strong>📸 Click to expand preview</strong></summary>
@@ -79,11 +78,10 @@ brackets instantly.
 A dedicated utility for simulating high-volume loot-crate openings
 based on community-sourced drop tables.
 
-Expected Yields: Instantly calculate the statistical average
-outcome for any volume of scrap.
-
-RNG Simulation: Run live probabilistic rolls to see how
-real-world variance affects your loot.
+  * **Expected Yields**: Instantly calculate the statistical average
+    outcome for any volume of scrap.
+  * **RNG Simulation**: Run live probabilistic rolls to see how
+    real-world variance affects your loot.
 
 <details>
 <summary><strong>📸 Click to expand preview</strong></summary>
