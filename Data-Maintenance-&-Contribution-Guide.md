@@ -4,23 +4,6 @@ Because the Fish\! Appraiser Engine uses a decoupled architecture, updating the 
 
 -----
 
-## Using the Data Editor
-
-To make contributing as frictionless as possible, the engine includes a built-in Data Editor within the Data Miner Terminal.
-
-1\. **Access the Terminal:** Navigate to `/tools` on your local server.
-2\. **Open the Editor:** Click the "Data Editor" tab in the sidebar.
-3\. **Select or Create Entity:** Use the dropdown to load an existing fish, or click `+ New Entry` to generate a blank template.
-4\. **Modify Parameters:** Update the necessary fields:
-  * ID and Display Name
-  * Rarity Tier
-  * Base Min Weight & Base Max Weight
-  * Base Floor & Base Ceiling (Coins)
-  * Catch XP & Perfect XP
-
-5\. **Save to Session:** Click `Save to Session` to lock the changes into your browser's temporary memory.
-6\. **Export JSON:** Once you have updated all necessary entities, click `Export fish_data.json`. This will prompt a download for the newly compiled database file.
-
 ## Submitting Updates
 
 If you are a community maintainer updating the main repository:
