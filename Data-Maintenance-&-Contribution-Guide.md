@@ -4,98 +4,52 @@ Because the Fish\! Appraiser Engine uses a decoupled architecture, updating the 
 
 -----
 
-## Submitting Updates
+## 📊 Database Updates
 
-If you are a community maintainer updating the main repository:
+If you have used the **Data Editor** to update entity parameters after a game patch:
+
 1\. Replace the existing `/data/fish_data.json` file in your local clone with your newly exported file.
-2\. Commit the changes and open a Pull Request.
-3\. The engine will automatically ingest the new data on the next boot.
+2\. Commit the changes to a new branch and open a Pull Request.
+3\. The engine will automatically ingest the new data on the next boot—no code changes required.
+
+*(Note: If you are establishing new baselines from scratch, please follow the Data Validator workflow to ensure mathematical accuracy before submitting a PR.)*
 
 -----
 
-# 🌍 Localization (i18n) Framework
+## 🐛 Reporting Bugs & Issues
 
-The engine features a native, zero-dependency localization system capable of hot-swapping languages dynamically without requiring page reloads.
+If you find a calculation error, a UI bug, or a broken theme, please open an Issue on GitHub. To help maintain a clean development pipeline, please follow these guidelines:
 
------
-
-## The Translation Pipeline
-
-Language strings are stored in JSON payloads within the `/lang/` directory (e.g., `en.json`, `jp.json`).
-
-When the application boots, it follows this priority order to determine the active language:
-1\. **User Preference:** Checks LocalStorage.
-2\. **Server Default:** If no local preference exists, it reads `window.SERVER_DEFAULT_LANG` (which is injected by the Node server from the `DEFAULT_LANG` variable in your `.env` file).
-3\. **Fallback:** Defaults to English (`en`).
-
-## Mapping UI Elements
-
-To translate a new UI element, you do not need to write JavaScript. Simply add a `data-i18n` attribute to the HTML tag pointing to the JSON path:
-
-    <h3 data-i18n="appraiser.title">Catch Appraiser</h3>
-    <input data-i18n-placeholder="global.placeholder_weight" placeholder="0.00">
-
-The engine's recursive resolution function will automatically traverse the active JSON file (e.g., matching `appraiser.title`) and replace the inner text or placeholder.
-
-## Adding a New Language
-
-1\. Create a new file in `/lang/` (e.g., `fr.json` for French).
-2\. Copy the structure of `en.json` and translate the string values.
-3\. Add the new option to the language dropdown in both `index.html` and `tools.html`.
+1\. **Check for Duplicates:** Briefly search the existing Issues tab to see if the bug has already been reported.
+2\. **Provide Context:** Include your browser, OS, and whether you are running the engine locally via the native Node server or through another method.
+3\. **Steps to Reproduce:** Clearly outline how to trigger the bug. 
+4\. **Data Warnings (Math Bugs):** If you are reporting a math or reverse-algebra error in the Validator, please ensure you haven't hit a hardware cap (e.g., your Rod's Max Weight is lower than the fish you are catching). Include the exact weight, coins, and rod stats used in your report.
 
 -----
 
-# 🎨 Custom Theming & Lunar Bootloader
+## 💡 Suggesting Enhancements
 
-To keep the repository clean and festive, the engine uses a highly modular CSS framework driven by a temporal bootloader.
+Have an idea for a new calculator, a holiday theme, or a better UI layout? Feature requests are always welcome.
 
------
-
-## The Temporal Bootloader
-
-Embedded directly in the `<head>` of both `index.html` and `tools.html` is an auto-executing script. If the user's theme is set to `Auto`, this script calculates the current real-world date.
-
-For static holidays (like Christmas on Dec 25th), it uses simple date matching. For dynamic lunar holidays (like Easter), it executes the Meeus/Jones/Butcher algorithm to mathematically determine the correct month and day for the current year.
-
-Once the holiday is determined, it dynamically injects the corresponding stylesheet (e.g., `theme-easter.css`) to overwrite the global CSS variables before the page renders.
-
-## Creating a Custom Theme
-
-All structural layouts are handled by `global.css`. Theme files only need to overwrite the root color variables.
-
-To build a new theme, create a new CSS file in `/styles/` and overwrite these core variables:
-
-    :root {
-        --bg-main: #0d1117;
-        --bg-panel: #161b22;
-        --bg-hover: #1f2937;
-        --text-main: #c9d1d9;
-        --text-muted: #8b949e;
-        --accent: #58a6ff;
-        --success: #10b981;
-        --warning: #ffca3a;
-        --border: #30363d;
-    }
-
-Add your new theme file to the dropdowns in the HTML files to make it selectable by users.
+When opening an Enhancement issue:
+* Explain exactly what the feature is and why it benefits spreadsheet maintainers or standard users.
+* Keep the engine's architecture in mind: proposals should align with the zero-dependency, vanilla JavaScript, and local Node.js server environment.
+* If proposing a UI change, attaching a mockup or screenshot is highly appreciated.
 
 -----
 
-# 📜 Credits, Acknowledgments & Data Sources
+## 💻 Code Contributions (Pull Requests)
 
-The accuracy of this engine is the result of immense community collaboration, extensive data mining, and developer transparency. 
+For developers looking to contribute directly to the engine's logic (`app.js`, `tools.js`, or the `server.js` router):
 
------
+1\. **Fork & Branch:** Fork the repository and create a descriptive feature branch (e.g., `feature/scrap-simulator-update`).
 
-## Data Sources & Community Miners
-The reverse-engineered math modules were built by triangulating hints and massive datasets provided by the community:
+2\. **Zero Dependencies:** Do not introduce `npm` packages, build steps, or heavy external libraries. The engine must remain 100% vanilla ES6+ JavaScript and native Node.js.
 
-* **Dev Hints & Math Verification:** The TrickForge Team
-* **Giant Datasets (Luck Engine):** Basutei, Mic Xiao, Queen_Cactoos
-* **Time Tables (XP Calculator):** m.max, Snerx
-* **Bug Finders:** plebicide
-* **Primary Source Data:** The Japanese Fish\! Wiki Community
-* **Additional Spreadsheets:** Snerx and LucyferVC
+3\. **i18n Compliance:** If your PR adds new UI elements, you must use the `data-i18n` attributes and update the English JSON payload (`/lang/en.json`). Do not hardcode text directly into the HTML if it belongs in a translated block.
 
-## Engine Accuracy Disclaimer
-The **Luck Scaling**, **Big Catch Limits**, and **Economy Pricing** algorithms in this tool have been mathematically triangulated to perfectly match explicit constraints and hints provided directly by the TrickForge Developers. While the core physics engine is exact, community-sourced Database values (like specific fish weights) may still contain slight UI rounding errors.
+4\. **Theme Compatibility:** If adding new UI components, utilize the existing CSS variables in `global.css` (e.g., `var(--bg-panel)`, `var(--accent)`) so the elements seamlessly adapt to the temporal bootloader's holiday themes.
+
+5\. **Test Locally:** Ensure your changes do not break the strict route separation between the Main Appraiser (`/`) and the Data Miner Tools (`/tools`).
+
+6\. **Submit:** Open a Pull Request detailing your changes, the logic behind them, and any related Issue numbers.
