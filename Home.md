@@ -9,6 +9,7 @@ I was bored and wanted something to do during my downtime at work, so I went a l
 
 ## 📚 Wiki Navigation
 
+* [Credits, Acknowledgments & Data Sources](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Credits,-Acknowledgments-&-Data-Sources)
 * [Installation & Setup](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Installation%E2%80%90and%E2%80%90Setup)
 * [Usage & Navigation](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Usage%E2%80%90and%E2%80%90Navigation)
 * [Server Configuration](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Server%E2%80%90Configuration)
