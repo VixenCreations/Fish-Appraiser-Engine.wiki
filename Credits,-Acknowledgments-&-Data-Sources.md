@@ -30,14 +30,28 @@ The accuracy of this engine is the result of immense community collaboration, ex
 
 ## Wiki Fish! Team
 
-* **Cononr** - Wiki Lead
+* **Connor** - Wiki Lead
+  Collaborates on the core designs for the project and steps in to temporarily moderate the official Fish! group on VRChat.
 * **Linko** - Wiki Lead
+  Works on designs, keeps the wiki actively updated with new info, assists with JavaScript and CSS implementation, and helps temporarily moderate the official Fish! group on VRChat.
 * **Pantheon** - Wiki Lead
+  Drives the artistic direction of the wiki, specifically developing the color scheme and curating the background photos.
 * **JanieUwU** - Wiki Coder
+  The primary developer handling all of the JavaScript and CSS architecture to keep everything running smoothly.
 * **Art By Ashley** - Wiki Helper
+  Brings the wiki to life with custom art assets, including the main web page banner and interface buttons.
 * **Max** - Wiki Helper
+  Dedicated to maintaining the wiki, continuously updating it with the latest game information and stats.
 * **Yumi** - Wiki Helper
+  A versatile contributor who keeps the wiki updated, moderates the community Discord, and temporarily moderates the official Fish! group on VRChat.
 * **Rainerthewolf** - Wiki Helper
+  Focused on keeping the wiki documentation populated and up-to-date as new information is discovered.
+
+---
+
+### Community Moderation
+While not strictly working on the wiki itself, the Discord community is kept safe and organized by the dedicated moderation team: **Hoot**, **vel**, **Noobking**, and **Yumi**.
+
 ---
 
 ## Data Sources & Community Effort
