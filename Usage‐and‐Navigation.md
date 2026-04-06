@@ -1,86 +1,67 @@
-# 🌐 Usage & Navigation
+# 🌐 How to Use the App
 
-Access the engine locally by navigating to:
-http://localhost:8080/
-
----
-
-## 🧭 Routes
-
-The engine uses hard route separation rather than a SPA router to 
-maintain clean logic boundaries and performance stability.
-
-* **/** : The primary Catch Appraiser dashboard.
-* **/tools** : The Data Miner Terminal for reverse-engineering 
-economy stats.
+To open the engine, make sure your server is running, then open your web browser and go to:
+`http://localhost:8080/`
 
 ---
 
-## ⚖️ Main Appraiser (index.html)
+## 🧭 The Two Main Pages
 
-The main dashboard provides end-to-end appraisal and forecasting 
-capabilities.
+The app is split into two completely separate areas so it doesn't get confused or slow down.
 
-* **Catch Appraisal**: Input physical weight, mutations, and buffs 
-to calculate exact coin and XP yields.
-* **Big Catch Analysis**: Analyze how Big Catch points shift the 
-Sine curve RNG floor and ceiling.
-* **Luck Simulation**: View rarity drop-table distributions 
-scaled by your specific luck multiplier.
-* **XP Forecasting**: Predict average XP/Hour and XP/Minute 
-based on attraction rates and cycle volume.
-* **Fish Database**: Search and sort the full entity list with 
-dynamic matrix modifiers.
+* **`/` (The Home Page)**: This is your main dashboard for calculating catches and XP.
+* **`/tools` (The Hacker Tools)**: This is the reverse-engineering terminal where you figure out the game's hidden math.
 
 ---
 
-## 🧪 Data Miner Terminal (tools.html)
+## ⚖️ The Main Dashboard (`index.html`)
 
-A specialized reverse-algebra suite used for verifying 
-source-level economy data.
+This page is your daily driver. It calculates exactly what your fishing runs will look like.
 
-* **Dual Sample Input**: Cross-reference two catches of the same 
-species to solve for scaling rates.
-* **Multiplier Stripping**: Automatically removes "Huge" size 
-and mutation multipliers.
-* **Reverse Sine Solving**: Extrapolates observed weights back 
-to RNG rolls to solve for true base boundaries.
-* **Base Stat Recovery**: Recovers raw integers for base weight 
-and floor/ceiling prices.
-* **Economy Validation**: Performs algebraic diff-checks 
-against the current JSON database.
+* **Value Calculator:** Type in a fish's weight and your active buffs to see exactly how many coins and XP it will drop.
+* **Rod Stats Checker:** See exactly how your rod's "Big Catch" points force fish to spawn at larger sizes.
+* **Luck Predictor:** Shows you the brutal math of how many rare fish you will *actually* catch based on your current luck stat.
+* **Grind Estimator:** Predicts how much XP you will grind per minute or hour so you can plan your farming sessions.
+* **The Fish Encyclopedia:** Search the whole game's database to see base stats and how different mutations change their value.
 
 ---
 
-## 🔀 Navigation Model
+## 🧪 Fish Validator Tools (`tools.html`)
 
-The architecture relies on a strict separation of concerns between 
-the two main views.
+Think of this as a lie-detector test for the game's economy. It does the math backward to find the hidden, raw numbers the game uses to spawn and price fish. 
 
-* **Hard Route Separation**: Switching between views requires a 
-full page load via the server router.
-* **Independent Logic**: index.html loads app.js, while 
-tools.html loads tools.js.
-* **No Shared DOM State**: Calculations and UI states on one 
-page do not influence the other.
+Here is how it works:
 
----
-
-## 🌍 Internationalization (i18n)
-
-The engine features a robust, dynamic translation layer.
-
-* **JSON-Based System**: Language mappings are stored in 
-/lang/*.json files (e.g., en.json, jp.json).
-* **Dynamic UI Updates**: Language can be hot-swapped without 
-page reloads.
+* **Compare Two Fish:** You punch in the stats of two fish of the exact same type. The tool compares them to figure out exactly how the game prices them based on their size.
+* **Strip the Extra BS:** Caught a "Huge" or mutated fish? This tool automatically strips away those extra bonuses so you are only looking at the basic, naked fish stats.
+* **Find the Hard Limits:** It takes the fish you actually caught and works the math backward to figure out the absolute smallest and largest sizes that specific fish can physically spawn at.
+* **Find the True Starting Stats:** It uncovers the exact, hidden base weight and the absolute lowest and highest possible prices hardcoded into the game for that fish.
+* **Double-Check the Math:** It checks your findings against the main database to make sure the numbers actually make sense and the game's economy hasn't been secretly changed.
 
 ---
 
-## ⚠️ Operational Notes
+## 🔀 Under the Hood: Page Separation
 
-* **Localhost Only**: Access the engine via the Node.js server 
-(http://localhost:8080). Opening files via 
-file:// will break JSON fetching and routing.
-* **Validate Inputs**: Ensure rod constraints and mutations 
-are accurate before trusting reverse outputs.
+We built this so the two pages do not talk to each other. This prevents bugs.
+
+* **Fresh Reloads:** Clicking between the dashboard and the tools forces your browser to completely reload the page. 
+* **No Crossed Wires:** The dashboard runs its own code (`app.js`), and the tools run totally separate code (`tools.js`).
+* **Clean Slates:** Typing numbers or changing settings on one page will absolutely never screw up the other page.
+
+---
+
+## 🌍 Languages & Translations
+
+The engine supports multiple languages effortlessly.
+
+* **Easy Text Files:** All the words in the app are saved in simple text files (like `en.json` for English or `jp.json` for Japanese).
+* **Instant Switching:** You can change the language in the app instantly without having to refresh the page.
+
+---
+
+## ⚠️ Important Rules
+
+* **Use the Server:** You *must* open this through `http://localhost:8080`. If you try to open the HTML files by just double-clicking them on your desktop, the app will break because it won't be able to read the fish database.
+* **Garbage In, Garbage Out:** Make sure you type in your rod's actual limits and the correct fish mutations. If you feed the tool bad data, it will spit out bad math.
+
+***
