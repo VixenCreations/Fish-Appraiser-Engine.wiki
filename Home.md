@@ -21,3 +21,4 @@ I was bored and wanted something to do during my downtime at work, so I went a l
 * [Localization (i18n) Framework](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Localization-(i18n)-Framework)
 * [Custom Theming & Lunar Bootloader](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Custom-Theming-&-Lunar-Bootloader)
 * [Reverse-Engineered Mechanics](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Reverse%E2%80%90Engineered%E2%80%90Mechanics)
+* [Security & Threat Model Whitepaper](https://github.com/VixenCreations/Fish-Appraiser-Engine/wiki/Security-&-Threat-Model-Whitepaper)
