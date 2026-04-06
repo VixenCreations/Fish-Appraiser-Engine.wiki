@@ -14,26 +14,33 @@ Below is the structured file tree of the engine, reflecting the routing paths es
 |-- .env (Network configuration & SSL overrides)
 |-- server.js (Native Node.js web server & custom router)
 |-- package.json (Project metadata & versioning)
+|-- update.bat / update.sh (GitHub origin sync utilities)
+|
+|-- /Scripts (Automated Deployment & Operations)
+|   |-- install.bat / install.sh (OS validation & dependency bootstrapper)
+|   |-- start.bat / start.sh (Server initialization wrappers)
+|   |-- restart.bat / restart.sh (Process-targeted server recyclers)
+|
 |
 |-- /data (Decoupled Game State)
-|   |-- fish_data.json (Master entity list: Weights, Prices, XP)
-|   |-- modifiers_data.json (Fixed scalar arrays for Mutations)
+|   |-- fish_data.json (Master entity list: Weights, Prices, XP)
+|   |-- modifiers_data.json (Fixed scalar arrays for Mutations)
 |
 |-- /web (Frontend UI & Logic)
-|   |-- index.html (Main Appraiser Dashboard)
-|   |-- tools.html (Data Miner Terminal)
-|   |-- app.js (Core appraisal & forecasting engine)
-|   |-- tools.js (Data Miner reverse-algebra engine)
-|   |
-|   |-- /styles (Modular CSS Architecture)
-|   |   |-- global.css (Unified structural styles)
-|   |   |-- theme-*.css (15+ dynamic holiday themes)
-|   |
-|   |-- /lang (Internationalization)
-|   |   |-- en.json (English payload)
-|   |   |-- jp.json (Japanese payload)
-|   |
-|   |-- /assets (Static images and branding)
+|   |-- index.html (Main Appraiser Dashboard)
+|   |-- tools.html (Fish Validator)
+|   |-- app.js (Core appraisal & forecasting engine)
+|   |-- tools.js (Fish Validator reverse-algebra engine)
+|   |
+|   |-- /styles (Modular CSS Architecture)
+|   |   |-- global.css (Unified structural styles)
+|   |   |-- theme-*.css (15+ dynamic holiday themes)
+|   |
+|   |-- /lang (Internationalization)
+|   |   |-- en.json (English payload)
+|   |   |-- jp.json (Japanese payload)
+|   |
+|   |-- /assets (Static images and branding)
 </pre>
 ---
 
