@@ -2,7 +2,7 @@
 
 The Fish\! Appraiser Engine features a high-fidelity, adaptive
 interface designed for both standard appraisal and deep-level
-data mining. Below are snapshots of the core modules in action.
+data validaton. Below are snapshots of the core modules in action.
 
 
 ## ⚖️ Catch Appraiser Dashboard
@@ -89,16 +89,12 @@ based on community-sourced drop tables.
 <img width="1080" height="512" alt="image" src="https://raw.githubusercontent.com/VixenCreations/Fish-Appraiser-Engine/main/gitpreviews/EnginePreview5.png" />
 </details>
 
-## 🧪 Data Miner Terminal (/tools)
+## 🧪 Fish Validator (/tools)
 
-A standalone midnight terminal designed for spreadsheet
-maintainers and data miners.
+A totally separate tool built for the hardcore spreadsheet nerds who want to crack the game's hidden numbers. 
 
-  * **Reverse-Algebra Engine**: Strips multipliers and
-    multi-sample data to solve for true source integers.
-  * **DB Diff-Checking**: Instantly flags inaccuracies in the
-    current JSON data by comparing observed yields to expected
-    baselines.
+* **Work the Math Backward (Reverse-Algebra):** It strips away all the extra size and mutation bonuses from your catches to figure out the exact, hidden base numbers the game is actually using.
+* **Spot the Lies (DB Diff-Checking):** It instantly throws a red flag if the fish you actually caught doesn't perfectly match what the community database says it should be. If the developers secretly change the economy, this catches it immediately.
 
 <details>
 <summary><strong>📸 Click to expand preview</strong></summary>
